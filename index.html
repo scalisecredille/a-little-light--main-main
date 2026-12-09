@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17202e"><meta name="description" content="A Little Light — 用双手点亮一场关于温暖与重逢的童话。An interactive hand-painted fairy tale.">
+<title>A Little Light · 一点微光</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/art/village.png" as="image"><link rel="stylesheet" href="css/style.css?v=8">
+</head>
+<body data-state="TITLE">
+<main id="app">
+ <div id="stage" aria-hidden="true">
+  <div class="backdrop village"></div><div class="backdrop wall"></div><div class="backdrop fireplace"></div><div class="backdrop feast"></div><div class="backdrop tree"></div><div class="backdrop heaven"></div>
+  <div id="goose-vision"><img src="assets/art/goose.png" alt=""><div class="steam"><i></i><i></i><i></i></div></div><div id="tree-stars"><i>✦</i><i>✦</i><i>✦</i><i>✦</i><i>✦</i></div>
+  <div class="warmth"></div>
+  <img id="grandmother" class="character" src="assets/art/grandmother.png" alt="">
+  <img id="embrace" class="character" src="assets/art/embrace.png" alt="">
+  <img id="basket" src="assets/art/basket.png" alt="">
+  <div id="match"><div class="match-stick"></div><div id="match-head"></div><div class="flame"><i></i></div><div class="match-aura"></div></div>
+  <div id="hands"><img id="hand-left" src="assets/art/hand.png" alt=""><img id="hand-right" src="assets/art/hand.png" alt=""></div>
+  <div id="dream-depth" aria-hidden="true"></div><canvas id="particles"></canvas><div class="vignette"></div><div id="finger"></div><div class="final-bloom"></div><div id="all-lights"><i></i><i></i><i></i><i></i><i></i></div>
+ </div>
+ <header class="topbar">
+  <a class="brand" href="./" aria-label="A Little Light 首页"><svg viewBox="0 0 20 32" fill="none"><path d="M10 21v10" stroke="currentColor"/><path d="M10 1C12 9 19 12 16 18C13 24 3 22 3 15C3 10 9 7 10 1Z" fill="currentColor"/><path d="M10 12C14 17 13 20 10 20C7 20 7 17 10 12Z" fill="#243042"/></svg><span>A LITTLE LIGHT<small>一点微光</small></span></a>
+  <span class="edition">AN INTERACTIVE FAIRY TALE <i>·</i> 一场指尖上的童话</span>
+  <nav aria-label="体验设置"><button id="sound" class="icon-button" aria-label="开启声音" aria-pressed="false">声音 <span>OFF</span></button><button id="help" class="icon-button">指南 <span>?</span></button><button id="pause" class="icon-button" hidden>暂停 <span>Ⅱ</span></button></nav>
+ </header>
+ <section id="welcome">
+  <p class="eyebrow"><span></span> INSPIRED BY HANS CHRISTIAN ANDERSEN</p>
+  <h1>A little<br><em>light.</em></h1>
+  <p class="title-cn">卖火柴的小女孩</p>
+  <p class="intro-copy">在最冷的夜里，留住一点温暖。<br><span>Even the smallest light can lead us home.</span></p>
+  <div class="begin-actions"><button id="begin" class="primary">用双手开启故事 <span>Begin with your hands &nbsp; ↗</span></button><button id="begin-touch" class="text-button">触屏 / 键盘体验 <span>Touch & keyboard →</span></button></div>
+  <p class="privacy"><span class="privacy-dot"></span> 摄像头仅在本机识别，不录制、不上传<br><span>Private, on-device hand tracking. No video is stored.</span></p>
+ </section>
+ <div id="cover-footer"><span>A STORY OF WARMTH & BELONGING</span><span>05 LIGHTS <i>·</i> ONE WAY HOME</span></div>
+ <aside id="camera-panel" aria-label="实时手势画面"><div class="camera-heading">你的手势画面 · LIVE CAMERA <span>v8</span></div><div class="camera-view"><div id="camera-placeholder">摄像头尚未开启<br>Camera is off</div><video id="camera-video" autoplay muted playsinline></video><canvas id="camera-landmarks" width="320" height="240"></canvas></div><button id="camera-enable" class="action-button">开启摄像头 · Enable camera</button><p id="camera-task">让双手完整进入画面</p><p id="camera-feedback" role="status">点击开启，并允许浏览器使用摄像头。</p><small>仅本机处理 · On-device only</small></aside>
+ <section id="story-ui" hidden>
+  <div class="chapter"><span id="chapter-number">CHAPTER I</span><span id="chapter-name">冬夜 · Winter</span></div>
+  <div class="match-count" aria-label="火柴完成进度"><div id="match-markers"></div><span id="count-text">0 / 5 LIGHTS</span></div>
+  <div class="narration" aria-live="polite" aria-atomic="true"><p id="line-en"></p><p id="line-cn"></p></div>
+  <div class="interaction">
+   <div id="hold-track" hidden><div id="hold-fill"></div></div>
+   <p id="instruction"></p><p id="instruction-en"></p>
+   <button id="action" class="action-button" hidden></button>
+   <button id="dream-control" class="action-button" hidden>按住移动光景 · Hold & move</button>
+   <div id="tree-decorations" hidden><button data-decoration="palette">换彩灯 · Colour</button><button data-decoration="ornaments" aria-pressed="true">饰球 · Jewels</button><button data-decoration="shower">星雨 · Shower</button><button id="tree-scatter">按住散开 · Scatter</button></div>
+   <button id="finish-action" class="action-button" hidden>张开双手，点燃全部 · Light all [F]</button><p id="tracking" role="status"></p>
+  </div>
+  <div class="story-bottom"><button id="mode" class="text-button">切换到触屏 / 键盘</button><span id="mode-note">HAND GESTURE EXPERIENCE</span><button id="exit" class="text-button">离开故事 · Exit</button></div>
+ </section>
+ <section id="ending" hidden><p class="eyebrow">THE LIGHT STAYS WITH US</p><h2>She was never<br><em>cold again.</em></h2><p>她终于不再寒冷了。</p><button id="restart" class="text-button">再点一束光 · Experience again ↗</button></section>
+ <div id="loading" role="status" hidden><div class="loader"></div><p id="loading-text">正在准备微光… Preparing your story…</p><button id="cancel-camera" class="text-button">改用触屏 / 键盘 · Continue without camera</button></div>
+ <dialog id="guide"><button class="close" data-close aria-label="关闭指南">×</button><p class="eyebrow">A SMALL GUIDE</p><h2>Let your hands<br><em>tell the story.</em></h2><p>让双手，成为故事的一部分。</p><ol><li><b>半握双手 · Half-close</b><span>双手各握合约 50%，保持约 0.3 秒进入故事。键盘 R。Half-close both hands to begin.</span></li><li><b>OK → 捧住 → 点亮 · Take, cup, light</b><span>每根火柴都先做 OK 领取，再双手捧住 1.8 秒。火光展开后才出现幻境。键盘 O → 长按空格。Make OK, then cup both hands; wait for the flame.</span></li><li><b>张掌拨动微光 · Open & move</b><span>幻境中张掌移动光景；圣诞树单掌移动、双掌散开、OK换色，按钮切换饰球或星雨。触屏可按住“拨动星光”并拖动。Open a palm and move to stir the light.</span></li><li><b>守护与升空 · Stay & ascend</b><span>奶奶出现后捧手 4 秒，再双手张开点亮剩余火柴。以小女孩第一视角飞向光。Cup for four seconds, then open both palms.</span></li></ol><p>故事顺序：火炉 → 烤鹅 → 圣诞树 → 奶奶 → 点燃整把火柴，拥抱升空。<br>Hearth → Feast → Christmas tree → Grandma → All the lights, and home.</p><p class="guide-note">摄像头模式：让双手完整入镜，保持光线充足，手机请放稳。拒绝摄像头权限也能完整体验。<br>Keep both hands in view. Place your phone on a stand. Touch controls are always available.</p><button class="primary" data-close>我准备好了 · Ready</button></dialog>
+ <dialog id="paused"><p class="eyebrow">A MOMENT OF STILLNESS</p><h2>故事在这里等你。</h2><p>The light will wait for you.</p><button id="resume" class="primary">继续故事 · Resume</button><button id="paused-exit" class="text-button">返回首页 · Exit</button></dialog>
+ <div id="notice" role="status" hidden></div>
+</main>
+<script type="module" src="js/main.js?v=8"></script>
+</body></html>

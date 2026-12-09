@@ -1,0 +1,5 @@
+export class Effects {
+ constructor(canvas){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;this.particles=Array.from({length:65},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.5,s:Math.random()*.025+.008,phase:Math.random()*6.28}));this.resize();window.addEventListener('resize',()=>this.resize());}
+ resize(){const d=Math.min(devicePixelRatio||1,2);this.w=this.canvas.clientWidth;this.h=this.canvas.clientHeight;this.canvas.width=this.w*d;this.canvas.height=this.h*d;this.ctx.setTransform(d,0,0,d,0,0);}
+ draw(dt,state){const c=this.ctx;c.clearRect(0,0,this.w,this.h);const warm=['GRANDMOTHER','HELD','READY','FINAL_READY','FINAL_LIGHT','EMBRACE','ASCENT','COMPLETE','FIREPLACE','GOOSE','TREE'].includes(state);if(this.reduced)return;c.fillStyle=warm?'#ffdc94':'#e6eef8';for(const p of this.particles){p.y+=(warm?-1:1)*p.s*dt/1000;if(p.y>1.02)p.y=-.02;if(p.y<-.02)p.y=1.02;p.phase+=dt*.0003;c.globalAlpha=.2+Math.sin(p.phase)*.15;c.beginPath();c.arc((p.x+Math.sin(p.phase)*.008)*this.w,p.y*this.h,p.r,0,Math.PI*2);c.fill();}c.globalAlpha=1;}
+}

@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"启动 A Little Light","type":"shell","command":"npm start","isBackground":true,"problemMatcher":[],"presentation":{"reveal":"always"}},{"label":"打包 Cloudflare 网站","type":"shell","command":"npm run build","problemMatcher":[]}]}

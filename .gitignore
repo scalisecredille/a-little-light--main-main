@@ -1,0 +1,6 @@
+node_modules/
+dist/
+test-results/
+
+# Original reference storyboard kept locally
+assets/reference/

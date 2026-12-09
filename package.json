@@ -1,0 +1,15 @@
+{
+  "name": "a-little-light",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/story.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {"@mediapipe/hands": "0.4.1675469240"},
+  "devDependencies": {"playwright": "1.58.2"}
+}
